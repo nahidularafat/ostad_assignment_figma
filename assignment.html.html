@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafalgar - Virtual Healthcare</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: #1F3E5C;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 56px;
+            height: 2px;
+            background-color: #1F3E5C;
+            border-radius: 5px;
+        }
+        
+        h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 18px;
+            color: #7D7987;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #458FF6;
+            color: white;
+            border-radius: 55px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            border: 1.4px solid #458FF6;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: white;
+            color: #458FF6;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #458FF6;
+            border: 1.4px solid #458FF6;
+        }
+        
+        .btn-outline:hover {
+            background-color: #458FF6;
+            color: white;
+        }
+        
+        /* Header styles */
+        header {
+            padding: 30px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-circle {
+            width: 41px;
+            height: 41px;
+            background-color: #458FF6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: #458FF6;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 40px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #1F3E5C;
+            font-size: 18px;
+        }
+        
+        nav ul li:first-child a {
+            font-weight: 700;
+        }
+        
+        /* Hero section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 450px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+        }
+        
+        /* Services section */
+        .services {
+            text-align: center;
+        }
+        
+        .services-intro {
+            max-width: 950px;
+            margin: 0 auto 80px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 70px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 10px 40px 50px rgba(229, 233, 246, 0.4);
+            text-align: left;
+        }
+        
+        .service-card img {
+            margin-bottom: 25px;
+            height: 90px;
+        }
+        
+        .services-btn {
+            text-align: center;
+        }
+        
+        /* Testimonials section */
+        .testimonials {
+            background: linear-gradient(208.18deg, #67C3F3 9.05%, #5A98F2 76.74%);
+            border-radius: 24px;
+            color: white;
+            padding: 65px 120px;
+        }
+        
+        .testimonials h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 90px;
+        }
+        
+        .testimonials h2::after {
+            background-color: white;
+        }
+        
+        .testimonial-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .testimonial-image img {
+            width: 141px;
+            height: 141px;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+        
+        .testimonial-text {
+            flex: 2;
+            padding-left: 30px;
+        }
+        
+        .testimonial-text h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .testimonial-text p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 420px;
+        }
+        
+        /* Articles section */
+        .articles {
+            background-color: #F8F9FF;
+        }
+        
+        .articles-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+        
+        .article-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 10px 40px 50px rgba(229, 233, 246, 0.4);
+        }
+        
+        .article-image {
+            height: 240px;
+            background-color: #67C3F3;
+        }
+        
+        .article-content {
+            padding: 25px 35px;
+        }
+        
+        .article-content h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+        
+        .article-content p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        
+        .article-link {
+            color: #4089ED;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .article-link::after {
+            content: '→';
+            margin-left: 15px;
+        }
+        
+        .articles-btn {
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(183.41deg, #67C3F3 -8.57%, #5A98F2 82.96%);
+            color: white;
+            padding: 120px 0 100px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer-about {
+            flex: 2;
+            max-width: 390px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-circle {
+            width: 41px;
+            height: 41px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .footer-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-about p {
+            color: white;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .footer-copyright {
+            color: white;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .footer-links {
+            flex: 3;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            font-size: 18px;
+        }
+        
+        /* Dots decoration */
+        .dots {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .dots-1 {
+            top: 160px;
+            right: 0;
+        }
+        
+        .dots-2 {
+            bottom: 180px;
+            left: 0;
+        }
+        
+        .dots-3 {
+            bottom: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-circle">T</div>
+                <div class="logo-text">Trafal<span>gar</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Find a doctor</a></li>
+                    <li><a href="#">Apps</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">About us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero">
+            <div class="hero-content">
+                <h1>Virtual healthcare for you</h1>
+                <p>Trafalgar provides progressive, and affordable healthcare, accessible on mobile and online for everyone.</p>
+                <a href="#" class="btn">Consult today</a>
+            </div>
+            <div class="hero-image">
+                <img src="asset/imag.png" alt="Healthcare illustration">
+            </div>
+        </div>
+        <div class="dots dots-1">
+            <svg width="131" height="115" viewBox="0 0 131 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="5.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="services-intro">
+                <h2>Our services</h2>
+                <p>We provide to you the best choices for you. Adjust it to your health needs and make sure your undergo treatment with our highly qualified doctors you can consult with us which types of service is suitable for your health.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src=" <img src="asset/imag.png" alt="Healthcare illustration">
+=" alt="Search doctor">
+                    <h3>Search doctor</h3>
+                    <p>Choose your doctor from thousands of specialist, general, and trusted hospitals.</p>
+                </div>
+                <div class="service-card">
+                     <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    <h3>Online pharmacy</h3>
+                    <p>Buy your medicines with our mobile application with a simple delivery system.</p>
+                </div>
+                <div class="service-card">
+                     <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    <h3>Consultation</h3>
+                    <p>Free consultation with our trusted doctors and get the best recommendations.</p>
+                </div>
+                <div class="service-card">
+                    <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    <h3>Details info</h3>
+                    <p>Free consultation with our trusted doctors and get the best recommendations.</p>
+                </div>
+                <div class="service-card">
+                     <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    <h3>Emergency care</h3>
+                    <p>You can get 24/7 urgent care for yourself or your children and your lovely family.</p>
+                </div>
+                <div class="service-card">
+                     <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    <h3>Tracking</h3>
+                    <p>Track and save your medical history and health data.</p>
+                </div>
+            </div>
+            <div class="services-btn">
+                <a href="#" class="btn btn-outline">Learn more</a>
+            </div>
+        </div>
+        <div class="dots dots-2">
+            <svg width="131" height="115" viewBox="0 0 131 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="5.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="testimonials">
+                <h2>What our customer are saying</h2>
+                <div class="testimonial-content">
+                    <div class="testimonial-image">
+                         <img src="asset/imag.png" alt="Healthcare illustration">
+
+                    </div>
+                    <div class="testimonial-text">
+                        <h3>Edward Newgate</h3>
+                        <p>Founder Circle</p>
+                        <p>"Our dedicated patient engagement app and web portal allow you to access information instantaneously (no tedeous form, long calls, or administrative hassle) and securely."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles">
+        <div class="container">
+            <div class="articles-header">
+                <h2>Check out our latest article</h2>
+            </div>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-image"></div>
+                    <div class="article-content">
+                        <h3>Disease detection, check up in the laboratory</h3>
+                        <p>In this case, the role of the health laboratory is very important to do a disease detection...</p>
+                        <a href="#" class="article-link">Read more</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-image"></div>
+                    <div class="article-content">
+                        <h3>Herbal medicines that are safe for consumption</h3>
+                        <p>Herbal medicine is very widely used at this time because of its very good for your health...</p>
+                        <a href="#" class="article-link">Read more</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-image"></div>
+                    <div class="article-content">
+                        <h3>Natural care for healthy facial skin</h3>
+                        <p>A healthy lifestyle should start from now and also for your skin health. There are some...</p>
+                        <a href="#" class="article-link">Read more</a>
+                    </div>
+                </div>
+            </div>
+            <div class="articles-btn">
+                <a href="#" class="btn btn-outline">View all</a>
+            </div>
+        </div>
+        <div class="dots dots-3">
+            <svg width="131" height="115" viewBox="0 0 131 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="5.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="5.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="38.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="71.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="5.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="38.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="71.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+                <circle cx="104.5" cy="104.5" r="5.5" fill="#458FF6" fill-opacity="0.3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-circle">T</div>
+                        <div class="footer-logo-text">Trafalgar</div>
+                    </div>
+                    <p>Trafalgar provides progressive, and affordable healthcare, accessible on mobile and online for everyone.</p>
+                    <p class="footer-copyright">©Trafalgar PTY LTD 2020. All rights reserved</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Testimonials</a></li>
+                            <li><a href="#">Find a doctor</a></li>
+                            <li><a href="#">Apps</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Region</h3>
+                        <ul>
+                            <li><a href="#">Indonesia</a></li>
+                            <li><a href="#">Singapore</a></li>
+                            <li><a href="#">Hongkong</a></li>
+                            <li><a href="#">Canada</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Help</h3>
+                        <ul>
+                            <li><a href="#">Help center</a></li>
+                            <li><a href="#">Contact support</a></li>
+                            <li><a href="#">Instructions</a></li>
+                            <li><a href="#">How it works</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
